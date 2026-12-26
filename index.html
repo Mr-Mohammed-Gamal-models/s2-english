@@ -77,7 +77,7 @@ body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,syst
 <body>
 <div class="bar"><button class="bk" id="bk">رجوع</button><div class="ttl" id="ttl">كتاب التقييمات</div><div class="cnt" id="cnt"></div></div>
 <div class="pbar"><i id="pf"></i></div>
-<div class="pv">نسخة تجريبية · دي حتة من الكتاب دلوقتي، والباقي بيتجهز</div>
+<div class="pv">نسخة تجريبية · الجزء الأول من الكتاب، والباقي بيتجهز</div>
 <div class="wrap" id="app"></div>
 <script src="items.js"></script>
 <script src="explain.js"></script>
@@ -112,8 +112,8 @@ function renderHome(){
   CH.forEach(function(c){
     var p=pool(c.id),d=done(c.id),off=p.length?0:1;
     h+='<button class="ch'+(off?' off':'')+'" data-ch="'+c.id+'"'+(off?' disabled':'')+'><div class="cap"><b>'+c.num+'</b><i>'+esc(c.en)+'</i></div>'+
-     '<div class="in"><span class="num">'+p.length+'</span><h2>'+c.ar+'</h2><p>'+c.d+'</p>'+
-     '<p style="margin-top:9px;font:700 12px/1 Almarai;color:#e23b2e">'+(off?'لسه مش جاهز':('خلصت '+d+' من '+p.length))+'</p></div></button>';
+     '<div class="in"><span class="num">'+(off?'—':p.length)+'</span><h2>'+c.ar+'</h2><p>'+c.d+'</p>'+
+     '<p style="margin-top:9px;font:700 12px/1 Almarai;color:#e23b2e">'+(off?'الجزء ده لسه بيتجهز، وحتلاقيه هنا أول ما يخلص':('خلصت '+d+' من '+p.length))+'</p></div></button>';
   });
   h+='<div class="hint">مفيش درجات ولا مؤقت. ده تدريب على كتابك.</div>'+
      '<div class="foot">تانية بكالوريا · كتاب التقييمات<b>Mohammed Gamal</b></div>';
@@ -128,7 +128,8 @@ function renderCh(id){
   p.forEach(function(it,idx){
     var st=store[it.id],opts=it.opts,ans=it.ans;
     h+='<div class="card" id="c-'+it.id+'"><div class="cap"><b>'+String(idx+1).padStart(2,'0')+' / '+p.length+'</b><i>page '+esc(it.page)+' · '+esc(it.n)+'</i></div><div class="in">';
-    h+='<div class="q">'+(it.type==='mcq'?fillBlank(it.q):esc(it.term))+'</div><div class="opts">';
+    var qt=it.type==='mcq'?(it.q?fillBlank(it.q):'<span style="font:700 13px/1 Almarai;color:#8a7a5c">اختار الجملة الصح</span>'):esc(it.term);
+    h+='<div class="q">'+qt+'</div><div class="opts">';
     'ABCD'.split('').forEach(function(k){
       var cls='opt';if(st){cls+=' lock';if(k===ans)cls+=' ok';else if(k===st)cls+=' no';}
       h+='<button class="'+cls+'" data-i="'+it.id+'" data-k="'+k+'"><b>'+k+'</b><span>'+esc(opts[k])+'</span></button>';
