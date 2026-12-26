@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#f4ead6">
 <title>كتاب التقييمات · تانية بكالوريا · Mohammed Gamal</title>
 <style>
-@font-face{font-family:Amiri;src:url(fonts/amiri.woff2?v=9)format('woff2');font-display:swap;font-weight:400}
-@font-face{font-family:Almarai;src:url(fonts/almarai-r.woff2?v=9)format('woff2');font-display:swap;font-weight:400}
-@font-face{font-family:Almarai;src:url(fonts/almarai-b.woff2?v=9)format('woff2');font-display:swap;font-weight:700}
-@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-i.woff2?v=9)format('woff2')}
+@font-face{font-family:Amiri;src:url(fonts/amiri.woff2?v=10)format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Almarai;src:url(fonts/almarai-r.woff2?v=10)format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Almarai;src:url(fonts/almarai-b.woff2?v=10)format('woff2');font-display:swap;font-weight:700}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-i.woff2?v=10)format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,system-ui,sans-serif;
  background-image:radial-gradient(#e2d5bb 1.1px,transparent 1.1px);background-size:11px 11px;
@@ -115,8 +115,8 @@ body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,syst
 <div class="pbar"><i id="pf"></i></div>
 <div class="pv">الكتاب كله مفتوح · ٥٦٢ سؤال</div>
 <div class="wrap" id="app"></div>
-<script src="items.js?v=9"></script>
-<script src="explain.js?v=9"></script>
+<script src="items.js?v=10"></script>
+<script src="explain.js?v=10"></script>
 <script>
 var CH=[
  {id:'mcq',num:'01',en:'Choose the correct answer',ar:'اختار الإجابة الصح',
@@ -152,7 +152,7 @@ function renderHome(){
   var _pv=document.querySelector('.pv');if(_pv)_pv.style.display='';
   bk.style.display='none';ttl.textContent='كتاب التقييمات';cnt.textContent='';pf.style.width='0%';
   var h='<div class="splash"><div class="ht"></div><div class="in"><div class="k">SECONDARY 2 · BACCALAUREATE</div>'+
-   '<h1 class="nm">Mr. Mohammed Gamal</h1><div class="sub">كتاب التقييمات · تانية بكالوريا</div><p>الوحدة كاملة من كتاب التقييمات، سؤال ورا سؤال.<br>اختار، والإجابة بتتقفل، والشرح بيظهر.</p></div></div>';
+   '<h1 class="nm">Mr. Mohammed Gamal</h1><div class="sub">كتاب التقييمات · تانية بكالوريا</div></div></div>';
   CH.forEach(function(c){
     var p=pool(c.id),d=done(c.id),off=p.length?0:1;
     h+='<button class="ch'+(off?' off':'')+'" data-ch="'+c.id+'"'+(off?' disabled':'')+'><div class="cap"><b>'+c.num+'</b><i>'+esc(c.en)+'</i></div>'+
@@ -295,6 +295,26 @@ body{background:#f7f1e4}
 .hint{font:400 11.5px/1.8 Almarai;color:#8a7a5c;margin-top:16px}
 .foot{font:400 11px/2 Almarai;color:#8a7a5c;border-top:1px solid #d9c9a8;margin-top:8px;padding-top:8px}
 .foot b{display:block;font:italic 400 16px/1.4 'Playfair Display',Georgia,serif;color:#141118;direction:ltr}
+</style>
+<style>
+/* BANNER 4 — إطار */
+.splash{background:#fbf5e8;border:1.5px solid #b23a2e;border-radius:0;box-shadow:none;margin:12px 16px 20px;overflow:hidden}
+.splash .ht{display:none}
+.splash::after{content:'';position:absolute;inset:4px;pointer-events:none;
+ background:
+  linear-gradient(#b23a2e,#b23a2e) left 0 top 0/15px 2px no-repeat,
+  linear-gradient(#b23a2e,#b23a2e) left 0 top 0/2px 15px no-repeat,
+  linear-gradient(#b23a2e,#b23a2e) right 0 top 0/15px 2px no-repeat,
+  linear-gradient(#b23a2e,#b23a2e) right 0 top 0/2px 15px no-repeat,
+  linear-gradient(#b23a2e,#b23a2e) left 0 bottom 0/15px 2px no-repeat,
+  linear-gradient(#b23a2e,#b23a2e) left 0 bottom 0/2px 15px no-repeat,
+  linear-gradient(#b23a2e,#b23a2e) right 0 bottom 0/15px 2px no-repeat,
+  linear-gradient(#b23a2e,#b23a2e) right 0 bottom 0/2px 15px no-repeat}
+.splash .in{padding:26px 22px 14px}
+.splash .k{font:400 10px/1 Amiri,serif;color:#b23a2e;letter-spacing:.34em}
+.splash h1.nm{color:#141118;text-shadow:none;font-size:27px;margin:16px 0 12px}
+.splash .sub{color:#6d5f45;font-weight:400;letter-spacing:.05em}
+.splash p{font:400 12.5px/1.95 Almarai;color:#5a4a2a}
 </style>
 </body>
 </html>
