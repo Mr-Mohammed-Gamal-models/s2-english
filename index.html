@@ -6,9 +6,10 @@
 <meta name="theme-color" content="#f4ead6">
 <title>كتاب التقييمات · تانية بكالوريا · Mohammed Gamal</title>
 <style>
-@font-face{font-family:Amiri;src:url(fonts/amiri.woff2?v=3)format('woff2');font-display:swap;font-weight:400}
-@font-face{font-family:Almarai;src:url(fonts/almarai-r.woff2?v=3)format('woff2');font-display:swap;font-weight:400}
-@font-face{font-family:Almarai;src:url(fonts/almarai-b.woff2?v=3)format('woff2');font-display:swap;font-weight:700}
+@font-face{font-family:Amiri;src:url(fonts/amiri.woff2?v=9)format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Almarai;src:url(fonts/almarai-r.woff2?v=9)format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Almarai;src:url(fonts/almarai-b.woff2?v=9)format('woff2');font-display:swap;font-weight:700}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-i.woff2?v=9)format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,system-ui,sans-serif;
  background-image:radial-gradient(#e2d5bb 1.1px,transparent 1.1px);background-size:11px 11px;
@@ -85,21 +86,47 @@ body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,syst
 .wq .wr{display:flex;gap:8px;justify-content:center}
 .wq button{font:700 13px/1 Almarai;padding:9px 16px;border-radius:9px;border:2px solid #2a2118;background:#fff;cursor:pointer}
 .wq #wyes{background:#e23b2e;color:#fff;border-color:#8f1f14}
+.q.en{direction:ltr;text-align:left;font:400 15px/1.75 Almarai}
+.ta{width:100%;min-height:84px;margin-top:10px;border:2px solid #d9c9a8;border-radius:10px;padding:9px;font:400 14px/1.7 Almarai;direction:ltr;text-align:left;background:#fffdf6;color:#2a2118}
+.rev{margin-top:10px;width:100%;font:700 14px/1 Almarai;padding:12px;border-radius:11px;border:2px solid #2a2118;background:#ffd54a;cursor:pointer;box-shadow:4px 4px 0 #2a2118}
+.chk{margin:10px 0 0;border:2px dashed #d9c9a8;border-radius:10px;padding:8px 10px;background:#fffdf6}
+.chk b{font:700 12px/1.6 Almarai;color:#8a6b1f}
+.chk ul{margin:6px 0 0;padding:0 16px 0 0;list-style:none}
+.chk li{font:400 13px/1.7 Almarai;color:#2a2118;margin:4px 0;position:relative;padding-right:14px}
+.chk li:before{content:'•';position:absolute;right:0;color:#e23b2e}
+.mdl{margin-top:10px;border:2px solid #2f7d32;border-radius:10px;background:#f1f9ef;padding:9px 11px}
+.mdl b{font:700 12px/1.6 Almarai;color:#2f7d32}
+.bar .hd{flex:1;text-align:center;line-height:1.15}
+.bar .who{display:inline-block;background:#fffaf0;border:2px solid #141118;border-radius:8px;padding:5px 14px 6px;
+  font:italic 400 19px/1.1 'Playfair Display',Georgia,'Times New Roman',serif;color:#141118;letter-spacing:.01em;
+  box-shadow:2px 2px 0 #141118;direction:ltr}
+.bar .ttl{font:700 11px/1.4 Almarai;color:#6d5f45;margin-top:4px;letter-spacing:.02em}
+</style>
+<style>
+.splash h1.nm{font:italic 400 28px/1.12 'Playfair Display',Georgia,'Times New Roman',serif;direction:ltr;
+  letter-spacing:0;margin:14px 0 5px;white-space:nowrap;text-shadow:2px 2px 0 #141118}
+.splash .sub{font:700 12px/1.6 Almarai;color:#ffe6c2;letter-spacing:.04em;margin-bottom:9px}
 </style>
 </head>
 <body>
-<div class="bar"><button class="bk" id="bk">رجوع</button><div class="ttl" id="ttl">كتاب التقييمات</div><div class="cnt" id="cnt"></div></div>
+<div class="bar"><button class="bk" id="bk">رجوع</button>
+  <div class="hd"><div class="who">Mr. Mohammed Gamal</div><div class="ttl" id="ttl">كتاب التقييمات</div></div>
+  <div class="cnt" id="cnt"></div></div>
 <div class="pbar"><i id="pf"></i></div>
-<div class="pv">نسخة تجريبية · الجزء الأول من الكتاب، والباقي بيتجهز</div>
+<div class="pv">الكتاب كله مفتوح · ٥٦٢ سؤال</div>
 <div class="wrap" id="app"></div>
-<script src="items.js?v=3"></script>
-<script src="explain.js?v=3"></script>
+<script src="items.js?v=9"></script>
+<script src="explain.js?v=9"></script>
 <script>
 var CH=[
  {id:'mcq',num:'01',en:'Choose the correct answer',ar:'اختار الإجابة الصح',
   d:'جملة ناقصة أو سؤال، وأربع اختيارات. أول ما تختار، الإجابة بتتقفل ومش بتتغير، وبيظهر لك ليه دي صح وليه الباقي غلط.'},
  {id:'matching',num:'02',en:'Find the words that match',ar:'دوّر على الكلمة في النص',
-  d:'نص قصير، وكلمة مطلوبة. اختار من النص الكلمة أو العبارة اللي معناها الكلمة دي، وبيتقفل ويتشرح لك.'}
+  d:'نص قصير، وكلمة مطلوبة. اختار من النص الكلمة أو العبارة اللي معناها الكلمة دي، وبيتقفل ويتشرح لك.'},
+ {id:'written',num:'03',en:'Write your answer, then see the book\'s',ar:'اكتب إجابتك وشوف إجابة الكتاب',
+  d:'السؤال زي ما هو في الكتاب، وانت بتكتب إجابتك الأول. بعدها بتفتح إجابة الكتاب وتشوف الشرح.'},
+ {id:'task',num:'04',en:'Writing tasks',ar:'مهام الكتابة',
+  d:'مهام مقال وتقرير ونشرة. مفيش إجابة نموذجية مطبوعة في الكتاب، فمع كل مهمة قائمة باللي الإجابة لازم تحتويه.'}
 ];
 var ITEMS=(window.ITEMS||[]);
 var KEY='s2book-2';
@@ -122,9 +149,10 @@ function fillBlank(q){
   return esc(q);
 }
 function renderHome(){
+  var _pv=document.querySelector('.pv');if(_pv)_pv.style.display='';
   bk.style.display='none';ttl.textContent='كتاب التقييمات';cnt.textContent='';pf.style.width='0%';
   var h='<div class="splash"><div class="ht"></div><div class="in"><div class="k">SECONDARY 2 · BACCALAUREATE</div>'+
-   '<h1>كتاب التقييمات</h1><p>الوحدة كاملة من كتاب التقييمات، سؤال ورا سؤال.<br>اختار، والإجابة بتتقفل، والشرح بيظهر.</p></div></div>';
+   '<h1 class="nm">Mr. Mohammed Gamal</h1><div class="sub">كتاب التقييمات · تانية بكالوريا</div><p>الوحدة كاملة من كتاب التقييمات، سؤال ورا سؤال.<br>اختار، والإجابة بتتقفل، والشرح بيظهر.</p></div></div>';
   CH.forEach(function(c){
     var p=pool(c.id),d=done(c.id),off=p.length?0:1;
     h+='<button class="ch'+(off?' off':'')+'" data-ch="'+c.id+'"'+(off?' disabled':'')+'><div class="cap"><b>'+c.num+'</b><i>'+esc(c.en)+'</i></div>'+
@@ -133,7 +161,7 @@ function renderHome(){
   });
   h+='<div class="hint">مفيش درجات ولا مؤقت. ده تدريب على كتابك.</div>'+
      '<div class="wipe"><a href="#" id="wipe">مسح التقدم</a></div>'+
-     '<div class="foot">تانية بكالوريا · كتاب التقييمات<b>Mohammed Gamal</b></div>';
+     '<div class="foot">تانية بكالوريا · كتاب التقييمات<b>Mr. Mohammed Gamal</b></div>';
   app.innerHTML=h;
   [].forEach.call(app.querySelectorAll('.ch'),function(b){b.onclick=function(){renderCh(b.dataset.ch,true)}});
   document.getElementById('wipe').onclick=function(e){
@@ -148,6 +176,7 @@ function renderHome(){
   };
 }
 function renderCh(id,resume){
+  var _pv2=document.querySelector('.pv');if(_pv2)_pv2.style.display='none';
   var p=pool(id),c=CH.filter(function(x){return x.id===id})[0];
   bk.style.display='block';ttl.textContent=c.ar;cnt.textContent=done(id)+' / '+p.length;
   pf.style.width=(p.length?done(id)/p.length*100:0)+'%';
@@ -155,6 +184,21 @@ function renderCh(id,resume){
   p.forEach(function(it,idx){
     var st=store[it.id],opts=it.opts,ans=it.ans;
     h+='<div class="card" id="c-'+it.id+'"><div class="cap"><b>'+String(idx+1).padStart(2,'0')+' / '+p.length+'</b><i>page '+esc(it.page)+' · '+esc(it.n)+'</i></div><div class="in">';
+    if(it.type==='written'||it.type==='task'){
+      h+='<div class="q en">'+esc(it.q)+'</div>';
+      if(it.type==='task'&&it.checklist&&it.checklist.length){
+        h+='<div class="chk"><b>الإجابة لازم تحتوي على</b><ul>'+it.checklist.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+      }
+      h+='<textarea class="ta" id="ta-'+it.id+'" placeholder="اكتب إجابتك هنا الأول..."></textarea>';
+      if(st){
+        if(it.type==='written') h+=fb(it,'');
+        else h+='<div class="fb win"><h3>تمام</h3><p>اتحفظت إنك كتبت المهمة دي. لو عايز تصحيح، ابعت إجابتك لمسيو محمد.</p></div>';
+      } else {
+        h+='<button class="rev" data-i="'+it.id+'">'+(it.type==='written'?'شوف إجابة الكتاب':'علّم إنك كتبت')+'</button>';
+      }
+      h+='</div></div>';
+      return;
+    }
     if(it.type==='matching'){
       var pr=it.kind==='antonym'?'اختار من النص الكلمة اللي عكسها':(it.kind==='replace'?'اختار الكلمة أو العبارة اللي تنفع بديل ليها':'اختار من النص الكلمة أو العبارة اللي معناها');
       if(it.passage) h+='<details class="ps"><summary>افتح النص</summary><p>'+esc(it.passage)+'</p></details>';
@@ -176,17 +220,32 @@ function renderCh(id,resume){
   [].forEach.call(app.querySelectorAll('.opt'),function(b){
     b.onclick=function(){answer(b.dataset.i,b.dataset.k)};
   });
+  [].forEach.call(app.querySelectorAll('.rev'),function(b){
+    b.onclick=function(){
+      var id=b.dataset.i;
+      var ta=document.getElementById('ta-'+id);
+      store[id]=ta&&ta.value.trim()?'1':'1';save();
+      var it=ITEMS.filter(function(x){return x.id===id})[0];
+      b.parentNode.insertBefore(document.createRange().createContextualFragment(fb(it,'')),b);
+      b.remove();
+      var cid=it.type;cnt.textContent=done(cid)+' / '+pool(cid).length;
+      pf.style.width=(done(cid)/pool(cid).length*100)+'%';
+    };
+  });
   var target=resume?firstOpen(id):null;
   if(target){var el=document.getElementById('c-'+target);if(el){el.scrollIntoView({block:'start'});return}}
   window.scrollTo(0,0);
 }
 function fb(it,pick){
-  var right=pick===it.ans;
+  var right=(it.type==='written')?true:(pick===it.ans);
   var ex=(window.EXPLAIN||{})[it.id];
-  var h='<div class="fb '+(right?'win':'bad')+'"><h3>'+(right?'صح':'غلط')+'</h3>';
+  var h='<div class="fb '+(right?'win':'bad')+'"><h3>'+(it.type==='written'?'الإجابة النموذجية':(right?'صح':'غلط'))+'</h3>';
   if(!right && !ex) h+='<p class="en">'+it.ans+' — '+esc(it.opts[it.ans])+'</p>';
   if(ex) h+='<p>'+ex+'</p>';
   if(it.type==='matching'&&it.quote) h+='<div style="margin-top:8px"><div style="font:700 12px/1.8 Almarai;color:#8a6b1f">من النص</div><div dir="ltr" style="text-align:left;font:400 13px/1.7 Amiri,serif;color:#2a2118">'+esc(it.quote)+'</div></div>';
+  else if(it.type==='written'){
+    h+='<div class="mdl"><b>إجابة الكتاب</b><div dir="ltr" style="text-align:left;font:400 14px/1.8 Amiri,serif;margin-top:4px">'+esc(it.model)+'</div></div>';
+  }
   else if(it.type==='matching'){
     h+='<p class="en" style="direction:ltr;text-align:left">'+esc(it.answer)+'</p>';
   }
@@ -211,5 +270,31 @@ function answer(id,k){
 bk.onclick=renderHome;
 renderHome();
 </script>
+<style>
+/* DIRECTION A — كتاب */
+body{background:#f7f1e4}
+.bar{background:#f7f1e4;border-bottom:1px solid #d9c9a8;padding:14px 16px 10px}
+.bar .who{box-shadow:none;border:none;background:none;font-size:22px;padding:0}
+.bar .ttl{font:400 11px/1.6 Almarai;letter-spacing:.18em;color:#8a7a5c;margin-top:2px}
+.pv{background:none;border:none;color:#8a7a5c;font:400 12px/1.8 Almarai;padding:10px 0 2px;letter-spacing:.02em}
+.pv:before{content:'';display:block;width:44px;height:2px;background:#e23b2e;margin:0 auto 8px}
+.splash{margin:6px 16px 18px;border-radius:2px;box-shadow:4px 4px 0 #141118}
+.splash .in{padding:20px 18px}
+.splash h1{font-size:30px}
+.splash p{font-size:12.5px}
+.ch{display:flex;gap:14px;align-items:flex-start;background:none;border:none;border-top:1px solid #d9c9a8;
+    border-radius:0;box-shadow:none;margin:0 16px;padding:16px 2px;text-align:right}
+.ch .cap{display:block;order:2;width:52px;text-align:center;border:none;background:none;padding:0}
+.ch .cap b{display:block;font:400 34px/1 'Playfair Display',Georgia,serif;color:#141118}
+.ch .cap i{display:none}
+.ch .in{order:1;flex:1;padding:0}
+.ch .in .num{display:none}
+.ch h2{font:700 19px/1.4 Amiri,serif;margin:0 0 4px}
+.ch p{font:400 12px/1.75 Almarai;color:#5a4a2a;margin:0}
+.ch p:last-child{font:700 11.5px/1.6 Almarai;color:#e23b2e;margin-top:6px}
+.hint{font:400 11.5px/1.8 Almarai;color:#8a7a5c;margin-top:16px}
+.foot{font:400 11px/2 Almarai;color:#8a7a5c;border-top:1px solid #d9c9a8;margin-top:8px;padding-top:8px}
+.foot b{display:block;font:italic 400 16px/1.4 'Playfair Display',Georgia,serif;color:#141118;direction:ltr}
+</style>
 </body>
 </html>
