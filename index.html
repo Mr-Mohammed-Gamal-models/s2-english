@@ -72,6 +72,8 @@ body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,syst
 .foot{text-align:center;padding:20px 12px 6px;font:400 12px/1.9 Almarai;color:#6b5f52}
 .foot b{display:block;font:400 17px/1 Amiri,serif;color:#141118;margin-top:5px}
 @media(max-width:360px){.splash h1{font-size:33px}.ch h2{font-size:22px}}
+.opt.ar span{text-align:right;direction:rtl}
+.opt.ar{justify-content:flex-start}
 </style>
 </head>
 <body>
@@ -99,7 +101,8 @@ function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;'
 function completed(it){
   var a=it.opts[it.ans];
   if(/_{2,}/.test(it.q)) return it.q.replace(/_{2,}/g,a);
-  return it.q+' '+a+' .';
+  if(a.trim().split(/\s+/).length>=4) return a;
+  return it.q+' '+a+'.';
 }
 function fillBlank(q){
   if(/_{2,}/.test(q)) return esc(q).replace(/_{2,}/g,'<span class="bl"></span>');
@@ -132,7 +135,8 @@ function renderCh(id){
     h+='<div class="q">'+qt+'</div><div class="opts">';
     'ABCD'.split('').forEach(function(k){
       var cls='opt';if(st){cls+=' lock';if(k===ans)cls+=' ok';else if(k===st)cls+=' no';}
-      h+='<button class="'+cls+'" data-i="'+it.id+'" data-k="'+k+'"><b>'+k+'</b><span>'+esc(opts[k])+'</span></button>';
+      var ar=/[\u0600-\u06FF]/.test(opts[k]);
+      h+='<button class="'+cls+(ar?' ar':'')+'" data-i="'+it.id+'" data-k="'+k+'"><b>'+k+'</b><span'+(ar?' dir="rtl" style="text-align:right"':'')+'>'+esc(opts[k])+'</span></button>';
     });
     h+='</div>';
     if(st) h+=fb(it,st);
