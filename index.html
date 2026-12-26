@@ -77,6 +77,14 @@ body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,syst
 .ps{margin:0 0 10px;border:2px dashed #d9c9a8;border-radius:10px;padding:6px 10px;background:#fffdf6}
 .ps summary{font:700 12px/1.6 Almarai;color:#8a6b1f;cursor:pointer}
 .ps p{margin:8px 0 4px;font:400 13px/1.75 Almarai;color:#2a2118;direction:ltr;text-align:left}
+.wipe{text-align:center;margin:14px 0 4px}
+.wipe a{font:700 12px/1 Almarai;color:#8a7a5c;text-decoration:none;border-bottom:1px dotted #b9a77f;padding-bottom:2px}
+.wq{position:fixed;inset:0;background:rgba(20,15,8,.42);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
+.wqc{max-width:320px;width:100%;border:2px solid #e23b2e;border-radius:14px;background:#fff6f4;padding:14px 14px 12px;box-shadow:6px 6px 0 #2a2118}
+.wq p{font:700 13px/1.7 Almarai;color:#7a1f14;margin:0 0 8px}
+.wq .wr{display:flex;gap:8px;justify-content:center}
+.wq button{font:700 13px/1 Almarai;padding:9px 16px;border-radius:9px;border:2px solid #2a2118;background:#fff;cursor:pointer}
+.wq #wyes{background:#e23b2e;color:#fff;border-color:#8f1f14}
 </style>
 </head>
 <body>
@@ -94,10 +102,12 @@ var CH=[
   d:'نص قصير، وكلمة مطلوبة. اختار من النص الكلمة أو العبارة اللي معناها الكلمة دي، وبيتقفل ويتشرح لك.'}
 ];
 var ITEMS=(window.ITEMS||[]);
-var store=JSON.parse(localStorage.getItem('s2book')||'{}');
+var KEY='s2book-2';
+var store=JSON.parse(localStorage.getItem(KEY)||'{}');
 var app=document.getElementById('app'),ttl=document.getElementById('ttl'),cnt=document.getElementById('cnt'),
     pf=document.getElementById('pf'),bk=document.getElementById('bk');
-function save(){localStorage.setItem('s2book',JSON.stringify(store))}
+function save(){localStorage.setItem(KEY,JSON.stringify(store))}
+function firstOpen(id){var p=pool(id);for(var i=0;i<p.length;i++){if(!store[p[i].id])return p[i].id}return null}
 function pool(id){return ITEMS.filter(function(i){return i.type===id})}
 function done(id){var p=pool(id);return p.filter(function(i){return store[i.id]}).length}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
@@ -119,14 +129,25 @@ function renderHome(){
     var p=pool(c.id),d=done(c.id),off=p.length?0:1;
     h+='<button class="ch'+(off?' off':'')+'" data-ch="'+c.id+'"'+(off?' disabled':'')+'><div class="cap"><b>'+c.num+'</b><i>'+esc(c.en)+'</i></div>'+
      '<div class="in"><span class="num">'+(off?'—':p.length)+'</span><h2>'+c.ar+'</h2><p>'+c.d+'</p>'+
-     '<p style="margin-top:9px;font:700 12px/1 Almarai;color:#e23b2e">'+(off?'الجزء ده لسه بيتجهز، وحتلاقيه هنا أول ما يخلص':('خلصت '+d+' من '+p.length))+'</p></div></button>';
+     '<p style="margin-top:9px;font:700 12px/1 Almarai;color:#e23b2e">'+(off?'الجزء ده لسه بيتجهز، وحتلاقيه هنا أول ما يخلص':(d&&d<p.length?('وقفت عند سؤال '+(d+1)+' من '+p.length+' - كمّل'):('خلصت '+d+' من '+p.length)))+'</p></div></button>';
   });
   h+='<div class="hint">مفيش درجات ولا مؤقت. ده تدريب على كتابك.</div>'+
+     '<div class="wipe"><a href="#" id="wipe">مسح التقدم</a></div>'+
      '<div class="foot">تانية بكالوريا · كتاب التقييمات<b>Mohammed Gamal</b></div>';
   app.innerHTML=h;
-  [].forEach.call(app.querySelectorAll('.ch'),function(b){b.onclick=function(){renderCh(b.dataset.ch)}});
+  [].forEach.call(app.querySelectorAll('.ch'),function(b){b.onclick=function(){renderCh(b.dataset.ch,true)}});
+  document.getElementById('wipe').onclick=function(e){
+    e.preventDefault();
+    if(document.getElementById('wq')) return;
+    var d=document.createElement('div');d.id='wq';d.className='wq';
+    d.innerHTML='<div class="wqc"><p>متأكد؟ ده هيمسح كل إجاباتك</p><div class="wr"><button id="wyes">امسح</button><button id="wno">إلغاء</button></div></div>';
+    document.body.appendChild(d);
+    d.onclick=function(e){if(e.target===d)d.remove()};
+    document.getElementById('wno').onclick=function(){d.remove()};
+    document.getElementById('wyes').onclick=function(){store={};save();renderHome()};
+  };
 }
-function renderCh(id){
+function renderCh(id,resume){
   var p=pool(id),c=CH.filter(function(x){return x.id===id})[0];
   bk.style.display='block';ttl.textContent=c.ar;cnt.textContent=done(id)+' / '+p.length;
   pf.style.width=(p.length?done(id)/p.length*100:0)+'%';
@@ -155,6 +176,8 @@ function renderCh(id){
   [].forEach.call(app.querySelectorAll('.opt'),function(b){
     b.onclick=function(){answer(b.dataset.i,b.dataset.k)};
   });
+  var target=resume?firstOpen(id):null;
+  if(target){var el=document.getElementById('c-'+target);if(el){el.scrollIntoView({block:'start'});return}}
   window.scrollTo(0,0);
 }
 function fb(it,pick){
