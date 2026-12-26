@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ead6">
+<title>كتاب التقييمات · تانية بكالوريا · Mohammed Gamal</title>
+<style>
+@font-face{font-family:Amiri;src:url(fonts/amiri.woff2)format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Almarai;src:url(fonts/almarai-r.woff2)format('woff2');font-display:swap;font-weight:400}
+@font-face{font-family:Almarai;src:url(fonts/almarai-b.woff2)format('woff2');font-display:swap;font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,system-ui,sans-serif;
+ background-image:radial-gradient(#e2d5bb 1.1px,transparent 1.1px);background-size:11px 11px;
+ padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.bar{position:sticky;top:0;z-index:30;background:#f4ead6;border-bottom:3px solid #141118;
+ display:flex;align-items:center;gap:10px;padding:10px 12px}
+.bar .bk{font:700 13px/1 Almarai;border:3px solid #141118;border-radius:999px;padding:9px 14px;background:#f5c142;
+ box-shadow:3px 3px 0 #141118;cursor:pointer;display:none}
+.bar .ttl{font:400 15px/1.2 Amiri,serif;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .cnt{font:700 12px/1 Almarai;direction:ltr;unicode-bidi:isolate;color:#6b5f52}
+.pbar{height:6px;background:#e2d5bb;border-bottom:3px solid #141118;position:sticky;top:53px;z-index:29}
+.pbar i{display:block;height:100%;width:0;background:#e23b2e;transition:width .3s}
+.pv{background:#141118;color:#f5c142;text-align:center;font:700 12px/1.5 Almarai;padding:9px 14px;letter-spacing:.02em}
+.wrap{max-width:620px;margin:0 auto;padding:16px 13px 0}
+.splash{background:#e23b2e;color:#fffaf0;border:4px solid #141118;border-radius:6px;box-shadow:7px 7px 0 #141118;
+ padding:26px 18px 24px;text-align:center;position:relative;overflow:hidden;margin-bottom:18px}
+.splash .ht{position:absolute;inset:0;background-image:radial-gradient(#141118 1.2px,transparent 1.3px);background-size:8px 8px;opacity:.16}
+.splash .in{position:relative;z-index:2}
+.splash .k{font:400 13px/1 Amiri,serif;letter-spacing:.42em}
+.splash h1{font:400 40px/1.05 Amiri,serif;margin:12px 0 6px;text-shadow:3px 3px 0 #141118}
+.splash p{font:700 14px/1.7 Almarai;color:#ffeede}
+.ch{display:block;width:100%;text-align:right;cursor:pointer;background:#fffaf0;border:4px solid #141118;border-radius:6px;
+ box-shadow:7px 7px 0 #141118;margin-bottom:18px;overflow:hidden;font-family:inherit;color:inherit}
+.ch .cap{display:flex;justify-content:space-between;align-items:center;background:#f5c142;border-bottom:4px solid #141118;padding:9px 12px}
+.ch .cap b{font:700 12px/1 Almarai;letter-spacing:.14em}
+.ch .cap i{font:400 14px/1 Amiri,serif;font-style:normal;direction:ltr}
+.ch .in{padding:16px 15px 18px}
+.ch h2{font:400 26px/1.2 Amiri,serif;margin-bottom:6px}
+.ch p{font:400 13px/1.6 Almarai;color:#4a4136}
+.ch .num{float:left;font:400 44px/1 Amiri,serif;color:#e6dcc6;margin-left:8px}
+.ch.off{opacity:.55}
+.card{background:#fffaf0;border:4px solid #141118;border-radius:6px;box-shadow:7px 7px 0 #141118;margin-bottom:18px;overflow:hidden}
+.card .cap b{direction:ltr}
+.card .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:4px solid #141118;
+ padding:8px 11px;background:#f5c142;font:700 11px/1.3 Almarai;letter-spacing:.1em}
+.card .cap i{font-style:normal;font:400 13px/1 Amiri,serif;color:#5a4a2a}
+.card .cap i bdi{direction:ltr}
+.card .in{padding:16px 15px 18px}
+.q{font:700 16px/1.65 Almarai;margin-bottom:14px;direction:ltr;text-align:left}
+.q .bl{display:inline-block;min-width:64px;border-bottom:3px solid #e23b2e;vertical-align:-2px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;direction:ltr;text-align:left;cursor:pointer;font-family:inherit;
+ background:#fff;border:3px solid #141118;border-radius:10px;padding:11px 12px;font:400 15px/1.5 Almarai;color:#141118;
+ box-shadow:3px 3px 0 #141118;transition:transform .1s}
+.opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141118}
+.opt b{direction:ltr;font:700 12px/1 Almarai;border:2px solid #141118;border-radius:6px;padding:4px 6px;background:#f4ead6;flex:none;margin-top:1px}
+.opt.lock{cursor:default;opacity:.62}
+.opt.ok{background:#d7f0c9;opacity:1}
+.opt.no{background:#ffd8d2;opacity:1}
+.opt.ok b{background:#4e9b32;color:#fff;border-color:#141118}
+.opt.no b{background:#e23b2e;color:#fff;border-color:#141118}
+.fb{margin-top:14px;border:4px solid #141118;border-radius:14px;padding:12px 13px;background:#fffaf0;box-shadow:4px 4px 0 #141118}
+.fb.win{background:#d7f0c9}
+.fb.bad{background:#ffd8d2}
+.fb h3{font:700 13px/1 Almarai;letter-spacing:.06em;margin-bottom:7px}
+.fb p{font:400 14px/1.75 Almarai;color:#221d17}
+.fb p.en{font-family:Amiri,serif;direction:ltr;text-align:left}
+.fb p+p{margin-top:7px}
+.fb .en{font-family:Amiri,serif;direction:ltr;text-align:left;font-size:15px}
+.hint{font:400 12px/1.6 Almarai;color:#6b5f52;text-align:center;margin:14px 0 6px}
+.foot{text-align:center;padding:20px 12px 6px;font:400 12px/1.9 Almarai;color:#6b5f52}
+.foot b{display:block;font:400 17px/1 Amiri,serif;color:#141118;margin-top:5px}
+@media(max-width:360px){.splash h1{font-size:33px}.ch h2{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="bar"><button class="bk" id="bk">رجوع</button><div class="ttl" id="ttl">كتاب التقييمات</div><div class="cnt" id="cnt"></div></div>
+<div class="pbar"><i id="pf"></i></div>
+<div class="pv">نسخة تجريبية · دي حتة من الكتاب دلوقتي، والباقي بيتجهز</div>
+<div class="wrap" id="app"></div>
+<script src="items.js"></script>
+<script src="explain.js"></script>
+<script>
+var CH=[
+ {id:'mcq',num:'01',en:'Choose the correct answer',ar:'اختار الإجابة الصح',
+  d:'جملة ناقصة أو سؤال، وأربع اختيارات. أول ما تختار، الإجابة بتتقفل ومش بتتغير، وبيظهر لك ليه دي صح وليه الباقي غلط.'},
+ {id:'matching',num:'02',en:'Find the matching words or phrases',ar:'وصّل الكلمة بمعناها',
+  d:'كلمة من الدرس وأربع معاني. اختار المعنى الصح، وبيتقفل ويتشرح لك.'}
+];
+var ITEMS=(window.ITEMS||[]);
+var store=JSON.parse(localStorage.getItem('s2book')||'{}');
+var app=document.getElementById('app'),ttl=document.getElementById('ttl'),cnt=document.getElementById('cnt'),
+    pf=document.getElementById('pf'),bk=document.getElementById('bk');
+function save(){localStorage.setItem('s2book',JSON.stringify(store))}
+function pool(id){return ITEMS.filter(function(i){return i.type===id})}
+function done(id){var p=pool(id);return p.filter(function(i){return store[i.id]}).length}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function completed(it){
+  var a=it.opts[it.ans];
+  if(/_{2,}/.test(it.q)) return it.q.replace(/_{2,}/g,a);
+  return it.q+' '+a+' .';
+}
+function fillBlank(q){
+  if(/_{2,}/.test(q)) return esc(q).replace(/_{2,}/g,'<span class="bl"></span>');
+  return esc(q);
+}
+function renderHome(){
+  bk.style.display='none';ttl.textContent='كتاب التقييمات';cnt.textContent='';pf.style.width='0%';
+  var h='<div class="splash"><div class="ht"></div><div class="in"><div class="k">SECONDARY 2 · BACCALAUREATE</div>'+
+   '<h1>كتاب التقييمات</h1><p>الوحدة كاملة من كتاب التقييمات، سؤال ورا سؤال.<br>اختار، والإجابة بتتقفل، والشرح بيظهر.</p></div></div>';
+  CH.forEach(function(c){
+    var p=pool(c.id),d=done(c.id),off=p.length?0:1;
+    h+='<button class="ch'+(off?' off':'')+'" data-ch="'+c.id+'"'+(off?' disabled':'')+'><div class="cap"><b>'+c.num+'</b><i>'+esc(c.en)+'</i></div>'+
+     '<div class="in"><span class="num">'+p.length+'</span><h2>'+c.ar+'</h2><p>'+c.d+'</p>'+
+     '<p style="margin-top:9px;font:700 12px/1 Almarai;color:#e23b2e">'+(off?'لسه مش جاهز':('خلصت '+d+' من '+p.length))+'</p></div></button>';
+  });
+  h+='<div class="hint">مفيش درجات ولا مؤقت. ده تدريب على كتابك.</div>'+
+     '<div class="foot">تانية بكالوريا · كتاب التقييمات<b>Mohammed Gamal</b></div>';
+  app.innerHTML=h;
+  [].forEach.call(app.querySelectorAll('.ch'),function(b){b.onclick=function(){renderCh(b.dataset.ch)}});
+}
+function renderCh(id){
+  var p=pool(id),c=CH.filter(function(x){return x.id===id})[0];
+  bk.style.display='block';ttl.textContent=c.ar;cnt.textContent=done(id)+' / '+p.length;
+  pf.style.width=(p.length?done(id)/p.length*100:0)+'%';
+  var h='';
+  p.forEach(function(it,idx){
+    var st=store[it.id],opts=it.opts,ans=it.ans;
+    h+='<div class="card" id="c-'+it.id+'"><div class="cap"><b>'+String(idx+1).padStart(2,'0')+' / '+p.length+'</b><i>page '+esc(it.page)+' · '+esc(it.n)+'</i></div><div class="in">';
+    h+='<div class="q">'+(it.type==='mcq'?fillBlank(it.q):esc(it.term))+'</div><div class="opts">';
+    'ABCD'.split('').forEach(function(k){
+      var cls='opt';if(st){cls+=' lock';if(k===ans)cls+=' ok';else if(k===st)cls+=' no';}
+      h+='<button class="'+cls+'" data-i="'+it.id+'" data-k="'+k+'"><b>'+k+'</b><span>'+esc(opts[k])+'</span></button>';
+    });
+    h+='</div>';
+    if(st) h+=fb(it,st);
+    h+='</div></div>';
+  });
+  app.innerHTML=h;
+  [].forEach.call(app.querySelectorAll('.opt'),function(b){
+    b.onclick=function(){answer(b.dataset.i,b.dataset.k)};
+  });
+  window.scrollTo(0,0);
+}
+function fb(it,pick){
+  var right=pick===it.ans;
+  var ex=(window.EXPLAIN||{})[it.id];
+  var h='<div class="fb '+(right?'win':'bad')+'"><h3>'+(right?'صح':'غلط')+'</h3>';
+  if(!right) h+='<p class="en">'+it.ans+' — '+esc(it.opts[it.ans])+'</p>';
+  if(ex) h+='<p>'+ex+'</p>';
+  else if(it.type==='matching') h+='<p class="en">'+esc(it.defn)+'</p><p style="font-size:12px;color:#5a4a2a">ده معنى <bdi style="direction:ltr;display:inline-block">'+esc(it.term)+'</bdi></p>';
+  else if(it.type==='mcq') h+='<p class="en">'+esc(completed(it))+'</p>';
+  return h+'</div>';
+}
+function answer(id,k){
+  if(store[id]) return;
+  store[id]=k;save();
+  var it=ITEMS.filter(function(x){return x.id===id})[0];
+  var card=document.getElementById('c-'+id);
+  [].forEach.call(card.querySelectorAll('.opt'),function(b){
+    b.classList.add('lock');
+    if(b.dataset.k===it.ans) b.classList.add('ok');
+    else if(b.dataset.k===k) b.classList.add('no');
+  });
+  card.querySelector('.in').insertAdjacentHTML('beforeend',fb(it,k));
+  var cid=it.type;
+  cnt.textContent=done(cid)+' / '+pool(cid).length;
+  pf.style.width=(done(cid)/pool(cid).length*100)+'%';
+}
+bk.onclick=renderHome;
+renderHome();
+</script>
+</body>
+</html>
