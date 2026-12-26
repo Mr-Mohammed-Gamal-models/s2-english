@@ -74,6 +74,9 @@ body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,syst
 @media(max-width:360px){.splash h1{font-size:33px}.ch h2{font-size:22px}}
 .opt.ar span{text-align:right;direction:rtl}
 .opt.ar{justify-content:flex-start}
+.ps{margin:0 0 10px;border:2px dashed #d9c9a8;border-radius:10px;padding:6px 10px;background:#fffdf6}
+.ps summary{font:700 12px/1.6 Almarai;color:#8a6b1f;cursor:pointer}
+.ps p{margin:8px 0 4px;font:400 13px/1.75 Almarai;color:#2a2118;direction:ltr;text-align:left}
 </style>
 </head>
 <body>
@@ -87,8 +90,8 @@ body{overflow-x:hidden;background:#f4ead6;color:#141118;font-family:Almarai,syst
 var CH=[
  {id:'mcq',num:'01',en:'Choose the correct answer',ar:'اختار الإجابة الصح',
   d:'جملة ناقصة أو سؤال، وأربع اختيارات. أول ما تختار، الإجابة بتتقفل ومش بتتغير، وبيظهر لك ليه دي صح وليه الباقي غلط.'},
- {id:'matching',num:'02',en:'Find the matching words or phrases',ar:'وصّل الكلمة بمعناها',
-  d:'كلمة من الدرس وأربع معاني. اختار المعنى الصح، وبيتقفل ويتشرح لك.'}
+ {id:'matching',num:'02',en:'Find the words that match',ar:'دوّر على الكلمة في النص',
+  d:'نص قصير، وكلمة مطلوبة. اختار من النص الكلمة أو العبارة اللي معناها الكلمة دي، وبيتقفل ويتشرح لك.'}
 ];
 var ITEMS=(window.ITEMS||[]);
 var store=JSON.parse(localStorage.getItem('s2book')||'{}');
@@ -131,8 +134,14 @@ function renderCh(id){
   p.forEach(function(it,idx){
     var st=store[it.id],opts=it.opts,ans=it.ans;
     h+='<div class="card" id="c-'+it.id+'"><div class="cap"><b>'+String(idx+1).padStart(2,'0')+' / '+p.length+'</b><i>page '+esc(it.page)+' · '+esc(it.n)+'</i></div><div class="in">';
-    var qt=it.type==='mcq'?(it.q?fillBlank(it.q):'<span style="font:700 13px/1 Almarai;color:#8a7a5c">اختار الجملة الصح</span>'):esc(it.term);
-    h+='<div class="q">'+qt+'</div><div class="opts">';
+    if(it.type==='matching'){
+      var pr=it.kind==='antonym'?'اختار من النص الكلمة اللي عكسها':(it.kind==='replace'?'اختار الكلمة أو العبارة اللي تنفع بديل ليها':'اختار من النص الكلمة أو العبارة اللي معناها');
+      if(it.passage) h+='<details class="ps"><summary>افتح النص</summary><p>'+esc(it.passage)+'</p></details>';
+      h+='<div class="q"><span style="font:700 12px/1 Almarai;color:#8a7a5c">'+pr+'</span><br><bdi style="font:800 22px/1.3 Amiri,serif;direction:ltr;display:inline-block">'+esc(it.target)+'</bdi></div><div class="opts">';
+    } else {
+      var qt=(it.q?fillBlank(it.q):'<span style="font:700 13px/1 Almarai;color:#8a7a5c">اختار الجملة الصح</span>');
+      h+='<div class="q">'+qt+'</div><div class="opts">';
+    }
     'ABCD'.split('').forEach(function(k){
       var cls='opt';if(st){cls+=' lock';if(k===ans)cls+=' ok';else if(k===st)cls+=' no';}
       var ar=/[\u0600-\u06FF]/.test(opts[k]);
@@ -152,9 +161,12 @@ function fb(it,pick){
   var right=pick===it.ans;
   var ex=(window.EXPLAIN||{})[it.id];
   var h='<div class="fb '+(right?'win':'bad')+'"><h3>'+(right?'صح':'غلط')+'</h3>';
-  if(!right) h+='<p class="en">'+it.ans+' — '+esc(it.opts[it.ans])+'</p>';
+  if(!right && !ex) h+='<p class="en">'+it.ans+' — '+esc(it.opts[it.ans])+'</p>';
   if(ex) h+='<p>'+ex+'</p>';
-  else if(it.type==='matching') h+='<p class="en">'+esc(it.defn)+'</p><p style="font-size:12px;color:#5a4a2a">ده معنى <bdi style="direction:ltr;display:inline-block">'+esc(it.term)+'</bdi></p>';
+  if(it.type==='matching'&&it.quote) h+='<div style="margin-top:8px"><div style="font:700 12px/1.8 Almarai;color:#8a6b1f">من النص</div><div dir="ltr" style="text-align:left;font:400 13px/1.7 Amiri,serif;color:#2a2118">'+esc(it.quote)+'</div></div>';
+  else if(it.type==='matching'){
+    h+='<p class="en" style="direction:ltr;text-align:left">'+esc(it.answer)+'</p>';
+  }
   else if(it.type==='mcq') h+='<p class="en">'+esc(completed(it))+'</p>';
   return h+'</div>';
 }
